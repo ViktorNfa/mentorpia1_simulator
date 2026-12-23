@@ -71,7 +71,9 @@ def generate_launch_description():
         executable='parameter_bridge',
         parameters=[{'use_sim_time': use_sim_time}],
         arguments=[
-            '/clock@rosgraph_msgs/msg/Clock@gz.msgs.Clock',
+            # One-way (GZ -> ROS): a two-way bridge also advertises /clock in Gazebo,
+            # and the server then stops publishing its own /clock
+            '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock',
             '/cmd_vel@geometry_msgs/msg/Twist@gz.msgs.Twist',
         ],
         output='screen'
