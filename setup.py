@@ -22,7 +22,7 @@ setup(
     zip_safe=True,
     maintainer='Victor Nan Fernandez-Ayala',
     maintainer_email='viktornfa@gmail.com',
-    description='TODO: Package description',
+    description='Gazebo simulation and RViz visualization of the Ackermann-steered MentorPi A1 robot',
     license='TODO: License declaration',
     entry_points={
         'console_scripts': [
