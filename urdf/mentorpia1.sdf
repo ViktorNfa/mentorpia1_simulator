@@ -93,11 +93,13 @@
         </material>
       </visual>
       <collision name="wheel_lb_collision">
-        <pose>0 0 0 0 0 0</pose>
+        <!-- A cylinder keeps physics fast; the wheel mesh has ~64k triangles -->
+        <pose>0 0 0 1.5708 0 0</pose>
         <geometry>
-          <mesh>
-            <uri>model://mentorpia1_simulator/meshes/acker/wheel_lb_Link.STL</uri>
-          </mesh>
+          <cylinder>
+            <radius>0.0323</radius>
+            <length>0.0186</length>
+          </cylinder>
         </geometry>
       </collision>
     </link>
@@ -139,11 +141,13 @@
         </material>
       </visual>
       <collision name="wheel_rb_collision">
-        <pose>0 0 0 0 0 0</pose>
+        <!-- A cylinder keeps physics fast; the wheel mesh has ~64k triangles -->
+        <pose>0 0 0 1.5708 0 0</pose>
         <geometry>
-          <mesh>
-            <uri>model://mentorpia1_simulator/meshes/acker/wheel_rb_Link.STL</uri>
-          </mesh>
+          <cylinder>
+            <radius>0.0323</radius>
+            <length>0.0186</length>
+          </cylinder>
         </geometry>
       </collision>
     </link>
@@ -241,11 +245,13 @@
         </material>
       </visual>
       <collision name="wheel_lf_collision">
-        <pose>0 0 0 0 0 0</pose>
+        <!-- A cylinder keeps physics fast; the wheel mesh has ~64k triangles -->
+        <pose>0 0 0 1.5708 0 0</pose>
         <geometry>
-          <mesh>
-            <uri>model://mentorpia1_simulator/meshes/acker/wheel_lf_Link.STL</uri>
-          </mesh>
+          <cylinder>
+            <radius>0.0323</radius>
+            <length>0.0186</length>
+          </cylinder>
         </geometry>
       </collision>
     </link>
@@ -286,11 +292,13 @@
         </material>
       </visual>
       <collision name="wheel_rf_collision">
-        <pose>0 0 0 0 0 0</pose>
+        <!-- A cylinder keeps physics fast; the wheel mesh has ~64k triangles -->
+        <pose>0 0 0 1.5708 0 0</pose>
         <geometry>
-          <mesh>
-            <uri>model://mentorpia1_simulator/meshes/acker/wheel_rf_Link.STL</uri>
-          </mesh>
+          <cylinder>
+            <radius>0.0323</radius>
+            <length>0.0186</length>
+          </cylinder>
         </geometry>
       </collision>
     </link>

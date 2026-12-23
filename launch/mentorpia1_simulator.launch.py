@@ -11,9 +11,12 @@ def generate_launch_description():
     pkg_mentorpia1 = get_package_share_directory('mentorpia1_simulator')
     pkg_ros_gz_sim = get_package_share_directory('ros_gz_sim')
 
-    mesh_path = os.path.join(pkg_mentorpia1, 'meshes')
-    current_paths = os.environ.get('GAZEBO_MODEL_PATH', '')
-    os.environ['GAZEBO_MODEL_PATH'] = mesh_path + ':' + current_paths
+    # model:// URIs are resolved from the folder that contains the package
+    share_path = os.path.dirname(pkg_mentorpia1)
+    # Fortress reads IGN_GAZEBO_RESOURCE_PATH, newer releases GZ_SIM_RESOURCE_PATH
+    for var in ('IGN_GAZEBO_RESOURCE_PATH', 'GZ_SIM_RESOURCE_PATH'):
+        current_paths = os.environ.get(var, '')
+        os.environ[var] = share_path + ':' + current_paths
 
     use_sim_time = LaunchConfiguration('use_sim_time', default='true')
 
