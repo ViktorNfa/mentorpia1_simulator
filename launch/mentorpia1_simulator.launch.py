@@ -86,8 +86,8 @@ def generate_launch_description():
         # or use a direct path if not installed as console script
         name='ackermann_to_twist',
         output='screen',
-        # optional param if you want to set wheelbase
-        parameters=[{'wheelbase': 1.0}],
+        # Must match <wheel_base> in urdf/mentorpia1.sdf
+        parameters=[{'wheelbase': 0.14}],
     )
 
     return LaunchDescription([
