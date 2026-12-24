@@ -7,11 +7,12 @@ from launch.substitutions import Command, LaunchConfiguration
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.actions import DeclareLaunchArgument, TimerAction, IncludeLaunchDescription
 
+
 def generate_launch_description():
     namespace = LaunchConfiguration('namespace', default='')
     use_namespace = LaunchConfiguration('use_namespace', default='false')
     frame_prefix = LaunchConfiguration('frame_prefix', default='')
-    use_sim_time = LaunchConfiguration('use_sim_time', default='true')
+    use_sim_time = LaunchConfiguration('use_sim_time', default='false')
 
     frame_prefix_arg = DeclareLaunchArgument('frame_prefix', default_value=frame_prefix)
     use_sim_time_arg = DeclareLaunchArgument('use_sim_time', default_value=use_sim_time)
@@ -31,22 +32,30 @@ def generate_launch_description():
         output='screen',
     )
     
-    # 静态TF(static TF)
+    # TF(static TF)
     robot_state_publisher_node = Node(
         package='robot_state_publisher',
         executable='robot_state_publisher',
         output='screen',
         name='robot_state_publisher',
-        parameters=[{'robot_description': robot_description, 'frame_prefix': frame_prefix, 'use_sim_time': use_sim_time}],
+        parameters=[{
+            'robot_description': robot_description,
+            'frame_prefix': frame_prefix,
+            'use_sim_time': use_sim_time,
+        }],
         arguments=[urdf_path],
     )
 
     rviz_launch = IncludeLaunchDescription(
-            PythonLaunchDescriptionSource(os.path.join(mentorpia1_simulator_package_path, 'launch', 'rviz.launch.py')),
-            launch_arguments={
-                              'namespace': namespace,
-                              'use_namespace': use_namespace,
-                              'rviz_config': rviz_config_file}.items())
+        PythonLaunchDescriptionSource(
+            os.path.join(mentorpia1_simulator_package_path, 'launch', 'rviz.launch.py')
+        ),
+        launch_arguments={
+            'namespace': namespace,
+            'use_namespace': use_namespace,
+            'rviz_config': rviz_config_file,
+        }.items(),
+    )
 
     # Timer action to delay rviz_node for 5 seconds
     delay_rviz_node = TimerAction(
@@ -64,8 +73,9 @@ def generate_launch_description():
         delay_rviz_node,
     ])
 
+
 if __name__ == '__main__':
-    # 创建一个LaunchDescription对象(create a LaunchDescription object)
+    # LaunchDescription(create a LaunchDescription object)
     ld = generate_launch_description()
 
     ls = LaunchService()

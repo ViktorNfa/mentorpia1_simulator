@@ -9,6 +9,18 @@
     <link name="base_footprint">
       <!-- Put base_footprint at the model origin -->
       <pose>0 0 0 0 0 0</pose>
+      <!-- Small numerical placeholder, pending hardware measurements -->
+      <inertial>
+        <mass>0.001</mass>
+        <inertia>
+          <ixx>1e-6</ixx>
+          <iyy>1e-6</iyy>
+          <izz>1e-6</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
     </link>
     <!-- This joint is fixed, but we no longer store an offset here. -->
     <joint name="base_footprint_to_base_link" type="fixed">
@@ -39,8 +51,8 @@
           </mesh>
         </geometry>
         <material>
-          <ambient>0 0 0 1</ambient>
-          <diffuse>0 0 0 1</diffuse>
+          <ambient>0.18 0.46 0.75 1</ambient>
+          <diffuse>0.18 0.46 0.75 1</diffuse>
           <specular>0 0 0 1</specular>
         </material>
       </visual>
@@ -58,6 +70,18 @@
     <link name="back_axle">
       <!-- URDF joint "base_to_back_axle" had <origin xyz="0 0 0"/> -->
       <pose relative_to="base_link">0 0 0 0 0 0</pose>
+      <!-- Small numerical placeholder, pending hardware measurements -->
+      <inertial>
+        <mass>0.001</mass>
+        <inertia>
+          <ixx>1e-6</ixx>
+          <iyy>1e-6</iyy>
+          <izz>1e-6</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
     </link>
     <joint name="base_to_back_axle" type="fixed">
       <parent>base_link</parent>
@@ -87,8 +111,8 @@
           </mesh>
         </geometry>
         <material>
-          <ambient>0 0 0 1</ambient>
-          <diffuse>0 0 0 1</diffuse>
+          <ambient>0.12 0.12 0.14 1</ambient>
+          <diffuse>0.12 0.12 0.14 1</diffuse>
           <specular>0 0 0 1</specular>
         </material>
       </visual>
@@ -135,8 +159,8 @@
           </mesh>
         </geometry>
         <material>
-          <ambient>0 0 0 1</ambient>
-          <diffuse>0 0 0 1</diffuse>
+          <ambient>0.12 0.12 0.14 1</ambient>
+          <diffuse>0.12 0.12 0.14 1</diffuse>
           <specular>0 0 0 1</specular>
         </material>
       </visual>
@@ -163,6 +187,18 @@
     <link name="front_axle">
       <!-- URDF "steering_wheel_joint" has xyz="0.07 0 -0.03" from base_link -->
       <pose relative_to="base_link">0.07 0 -0.03 0 0 0</pose>
+      <!-- Small numerical placeholder, pending hardware measurements -->
+      <inertial>
+        <mass>0.001</mass>
+        <inertia>
+          <ixx>1e-6</ixx>
+          <iyy>1e-6</iyy>
+          <izz>1e-6</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
     </link>
     <!-- Fixed: only the left/right steering joints are actuated -->
     <joint name="steering_wheel_joint" type="fixed">
@@ -174,6 +210,18 @@
     <link name="left_steering_link">
       <!-- URDF "left_steering_joint" origin xyz="0 0.07 0" from front_axle -->
       <pose relative_to="front_axle">0 0.07 0 0 0 0</pose>
+      <!-- Small numerical placeholder, pending hardware measurements -->
+      <inertial>
+        <mass>0.001</mass>
+        <inertia>
+          <ixx>1e-6</ixx>
+          <iyy>1e-6</iyy>
+          <izz>1e-6</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
     </link>
     <joint name="left_steering_joint" type="revolute">
       <parent>front_axle</parent>
@@ -193,6 +241,18 @@
     <link name="right_steering_link">
       <!-- URDF "right_steering_joint" origin xyz="0 -0.07 0" -->
       <pose relative_to="front_axle">0 -0.07 0 0 0 0</pose>
+      <!-- Small numerical placeholder, pending hardware measurements -->
+      <inertial>
+        <mass>0.001</mass>
+        <inertia>
+          <ixx>1e-6</ixx>
+          <iyy>1e-6</iyy>
+          <izz>1e-6</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
     </link>
     <joint name="right_steering_joint" type="revolute">
       <parent>front_axle</parent>
@@ -231,8 +291,8 @@
           </mesh>
         </geometry>
         <material>
-          <ambient>0 0 0 1</ambient>
-          <diffuse>0 0 0 1</diffuse>
+          <ambient>0.12 0.12 0.14 1</ambient>
+          <diffuse>0.12 0.12 0.14 1</diffuse>
           <specular>0 0 0 1</specular>
         </material>
       </visual>
@@ -278,8 +338,8 @@
           </mesh>
         </geometry>
         <material>
-          <ambient>0 0 0 1</ambient>
-          <diffuse>0 0 0 1</diffuse>
+          <ambient>0.12 0.12 0.14 1</ambient>
+          <diffuse>0.12 0.12 0.14 1</diffuse>
           <specular>0 0 0 1</specular>
         </material>
       </visual>
@@ -325,8 +385,8 @@
           </mesh>
         </geometry>
         <material>
-          <ambient>0 0 0 1</ambient>
-          <diffuse>0 0 0 1</diffuse>
+          <ambient>0.95 0.52 0.12 1</ambient>
+          <diffuse>0.95 0.52 0.12 1</diffuse>
           <specular>0 0 0 1</specular>
         </material>
       </visual>
@@ -390,8 +450,8 @@
           </mesh>
         </geometry>
         <material>
-          <ambient>0 0 0 1</ambient>
-          <diffuse>0 0 0 1</diffuse>
+          <ambient>0.80 0.83 0.86 1</ambient>
+          <diffuse>0.80 0.83 0.86 1</diffuse>
           <specular>0 0 0 1</specular>
         </material>
       </visual>
@@ -420,8 +480,6 @@
         <update_rate>20</update_rate>
         <visualize>true</visualize>
         <topic>camera</topic>
-        <!-- SDF doesn't formally define <gz_frame_id>, but GzSim will just ignore or warn -->
-        <gz_frame_id>camera_link</gz_frame_id>
       </sensor>
     </link>
     <joint name="cam_Joint" type="fixed">
@@ -429,27 +487,26 @@
       <child>camera_link</child>
     </joint>
 
-    <!-- Optical sub-link for the camera, fixed at the same pose -->
-    <link name="camera_link_optical">
-      <pose>0 0 0 0 0 0</pose>
-      <inertial>
-        <mass>0.01</mass>
-        <inertia>
-          <ixx>0.001</ixx>
-          <iyy>0.001</iyy>
-          <izz>0.001</izz>
-        </inertia>
-      </inertial>
-    </link>
-    <joint name="joint_camera_link_optical" type="fixed">
-      <parent>camera_link</parent>
-      <child>camera_link_optical</child>
-    </joint>
+    <frame name="camera_link_optical" attached_to="camera_link">
+      <pose>0 0 0 -1.57079633 0 -1.57079633</pose>
+    </frame>
 
     <!-- IMU Link -->
     <link name="imu_link">
       <!-- URDF "imu_joint" origin is xyz="0 0 0.11159" rpy="0 0 -1.5708" from base_link -->
       <pose relative_to="base_link">0 0 0.11159 0 0 -1.5708</pose>
+      <!-- Small numerical placeholder, pending hardware measurements -->
+      <inertial>
+        <mass>0.001</mass>
+        <inertia>
+          <ixx>1e-6</ixx>
+          <iyy>1e-6</iyy>
+          <izz>1e-6</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
       <sensor name="imu" type="imu">
         <always_on>1</always_on>
         <update_rate>50</update_rate>
@@ -473,15 +530,22 @@
       <wheel_base>0.14</wheel_base>
       <wheel_separation>0.14</wheel_separation>
       <kingpin_width>0.14</kingpin_width>
-      <steering_limit>0.4</steering_limit>
+      <steering_limit>0.35557</steering_limit>
       <wheel_radius>0.0323</wheel_radius>
 
       <!-- Listen for a standard Twist on this GZ Transport topic -->
       <topic>cmd_vel</topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_footprint</child_frame_id>
+      <odom_topic>/odom</odom_topic>
+      <tf_topic>/tf</tf_topic>
     </plugin>
 
 
     <!-- Joint State Publisher Plugin -->
-    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher"/>
+    <plugin filename="gz-sim-joint-state-publisher-system"
+            name="gz::sim::systems::JointStatePublisher">
+      <topic>/joint_states</topic>
+    </plugin>
   </model>
 </sdf>

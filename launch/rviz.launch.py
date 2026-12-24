@@ -9,6 +9,7 @@ from launch.substitutions import LaunchConfiguration
 from launch.conditions import IfCondition, UnlessCondition
 from launch.actions import DeclareLaunchArgument, EmitEvent, RegisterEventHandler
 
+
 def generate_launch_description():
     # Get the launch directory
     mentorpia1_simulator_package_path = get_package_share_directory('mentorpia1_simulator')

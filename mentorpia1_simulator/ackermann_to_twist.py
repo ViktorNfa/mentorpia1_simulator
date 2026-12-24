@@ -7,6 +7,7 @@ from rclpy.node import Node
 from ackermann_msgs.msg import AckermannDrive
 from geometry_msgs.msg import Twist
 
+
 class AckermannToTwistNode(Node):
     def __init__(self):
         super().__init__("ackermann_to_twist")
@@ -26,11 +27,17 @@ class AckermannToTwistNode(Node):
         # Publish standard Twist on "/cmd_vel"
         self.pub_twist = self.create_publisher(Twist, '/cmd_vel', 10)
 
-        self.get_logger().info("AckermannToTwistNode: Subscribed to /cmd_ackermann, publishing /cmd_vel (Twist)")
+        self.get_logger().info('Bridging /cmd_ackermann to /cmd_vel')
 
     def ackermann_cb(self, ack_msg):
-        speed = ack_msg.speed                  # [m/s]
-        steering = ack_msg.steering_angle      # [rad]
+        speed = ack_msg.speed  # [m/s]
+
+        if not math.isfinite(speed) or not math.isfinite(ack_msg.steering_angle):
+            self.pub_twist.publish(Twist())
+            return
+
+        # Virtual steering limit for the 0.14 m wheelbase and track.
+        steering = max(-0.335, min(0.335, ack_msg.steering_angle))
         wheelbase = self.wheelbase
 
         twist = Twist()

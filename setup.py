@@ -15,15 +15,16 @@ setup(
         (os.path.join('share', package_name, 'urdf'), glob(os.path.join('urdf', '*.*'))),
         (os.path.join('share', package_name, 'rviz'), glob(os.path.join('rviz', '*.*'))),
         (os.path.join('share', package_name, 'worlds'), glob(os.path.join('worlds', '*.*'))),
-        (os.path.join('share', package_name, 'meshes/acker'), glob(os.path.join('meshes/acker', '*.*'))),
+        (os.path.join('share', package_name, 'meshes/acker'),
+         glob(os.path.join('meshes/acker', '*.*'))),
 
     ],
     install_requires=['setuptools'],
     zip_safe=True,
     maintainer='Victor Nan Fernandez-Ayala',
     maintainer_email='viktornfa@gmail.com',
-    description='Gazebo simulation and RViz visualization of the Ackermann-steered MentorPi A1 robot',
-    license='TODO: License declaration',
+    description='MentorPi A1 Ackermann simulation and RViz visualization',
+    license='Apache-2.0',
     entry_points={
         'console_scripts': [
             'ackermann_to_twist = mentorpia1_simulator.ackermann_to_twist:main',
