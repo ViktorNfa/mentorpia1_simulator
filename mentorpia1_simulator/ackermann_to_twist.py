@@ -29,8 +29,14 @@ class AckermannToTwistNode(Node):
         self.get_logger().info("AckermannToTwistNode: Subscribed to /cmd_ackermann, publishing /cmd_vel (Twist)")
 
     def ackermann_cb(self, ack_msg):
-        speed = ack_msg.speed                  # [m/s]
-        steering = ack_msg.steering_angle      # [rad]
+        speed = ack_msg.speed  # [m/s]
+
+        if not math.isfinite(speed) or not math.isfinite(ack_msg.steering_angle):
+            self.pub_twist.publish(Twist())
+            return
+
+        # Virtual steering limit for the 0.14 m wheelbase and track.
+        steering = max(-0.335, min(0.335, ack_msg.steering_angle))
         wheelbase = self.wheelbase
 
         twist = Twist()
