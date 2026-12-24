@@ -11,9 +11,12 @@ def generate_launch_description():
     pkg_mentorpia1 = get_package_share_directory('mentorpia1_simulator')
     pkg_ros_gz_sim = get_package_share_directory('ros_gz_sim')
 
-    mesh_path = os.path.join(pkg_mentorpia1, 'meshes')
-    current_paths = os.environ.get('GAZEBO_MODEL_PATH', '')
-    os.environ['GAZEBO_MODEL_PATH'] = mesh_path + ':' + current_paths
+    # model:// URIs are resolved from the folder that contains the package
+    share_path = os.path.dirname(pkg_mentorpia1)
+    # Fortress reads IGN_GAZEBO_RESOURCE_PATH, newer releases GZ_SIM_RESOURCE_PATH
+    for var in ('IGN_GAZEBO_RESOURCE_PATH', 'GZ_SIM_RESOURCE_PATH'):
+        current_paths = os.environ.get(var, '')
+        os.environ[var] = share_path + ':' + current_paths
 
     use_sim_time = LaunchConfiguration('use_sim_time', default='true')
 
@@ -68,7 +71,9 @@ def generate_launch_description():
         executable='parameter_bridge',
         parameters=[{'use_sim_time': use_sim_time}],
         arguments=[
-            '/clock@rosgraph_msgs/msg/Clock@gz.msgs.Clock',
+            # One-way (GZ -> ROS): a two-way bridge also advertises /clock in Gazebo,
+            # and the server then stops publishing its own /clock
+            '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock',
             '/cmd_vel@geometry_msgs/msg/Twist@gz.msgs.Twist',
         ],
         output='screen'
@@ -81,8 +86,8 @@ def generate_launch_description():
         # or use a direct path if not installed as console script
         name='ackermann_to_twist',
         output='screen',
-        # optional param if you want to set wheelbase
-        parameters=[{'wheelbase': 1.0}],
+        # Must match <wheel_base> in urdf/mentorpia1.sdf
+        parameters=[{'wheelbase': 0.14}],
     )
 
     return LaunchDescription([

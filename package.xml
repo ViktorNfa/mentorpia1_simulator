@@ -3,11 +3,22 @@
 <package format="3">
   <name>mentorpia1_simulator</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
+  <description>Gazebo simulation and RViz visualization of the Ackermann-steered MentorPi A1 robot</description>
   <maintainer email="viktornfa@gmail.com">Victor Nan Fernandez-Ayala</maintainer>
   <license>TODO: License declaration</license>
 
   <depend>rclpy</depend>
+  <exec_depend>ackermann_msgs</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>joint_state_publisher_gui</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>ros_gz_bridge</exec_depend>
+  <exec_depend>ros_gz_sim</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>xacro</exec_depend>
 
   <test_depend>ament_copyright</test_depend>
   <test_depend>ament_flake8</test_depend>

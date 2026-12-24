@@ -3,7 +3,6 @@ from ament_index_python.packages import get_package_share_directory
 
 from launch.events import Shutdown
 from launch_ros.actions import Node
-from nav2_common.launch import ReplaceString
 from launch.event_handlers import OnProcessExit
 from launch import LaunchDescription, LaunchService
 from launch.substitutions import LaunchConfiguration
@@ -15,7 +14,6 @@ def generate_launch_description():
     mentorpia1_simulator_package_path = get_package_share_directory('mentorpia1_simulator')
 
     # Create the launch configuration variables
-    namespace = LaunchConfiguration('namespace')
     use_namespace = LaunchConfiguration('use_namespace')
     rviz_config_file = LaunchConfiguration('rviz_config')
 
@@ -23,8 +21,7 @@ def generate_launch_description():
     declare_namespace_cmd = DeclareLaunchArgument(
         'namespace',
         default_value='',
-        description=('Top-level namespace. The value will be used to replace the '
-                     '<robot_namespace> keyword on the rviz config file.'))
+        description='Top-level namespace (kept for compatibility, not used by RViz)')
 
     declare_use_namespace_cmd = DeclareLaunchArgument(
         'use_namespace',
@@ -41,18 +38,14 @@ def generate_launch_description():
         condition=UnlessCondition(use_namespace),
         package='rviz2',
         executable='rviz2',
-        arguments=['-d', ReplaceString(
-            source_file=rviz_config_file,
-            replacements={'robot_1/': '', 'robot_1': ''})],
+        arguments=['-d', rviz_config_file],
         output='screen')
 
     start_namespaced_rviz_cmd = Node(
         condition=IfCondition(use_namespace),
         package='rviz2',
         executable='rviz2',
-        arguments=['-d', ReplaceString(
-            source_file=rviz_config_file,
-            replacements={'<robot_namespace>': ('/', namespace), 'robot_1': namespace})],
+        arguments=['-d', rviz_config_file],
         output='screen',
         remappings=[('/tf', 'tf'),
                     ('/tf_static', 'tf_static'),

@@ -93,11 +93,13 @@
         </material>
       </visual>
       <collision name="wheel_lb_collision">
-        <pose>0 0 0 0 0 0</pose>
+        <!-- A cylinder keeps physics fast; the wheel mesh has ~64k triangles -->
+        <pose>0 0 0 1.5708 0 0</pose>
         <geometry>
-          <mesh>
-            <uri>model://mentorpia1_simulator/meshes/acker/wheel_lb_Link.STL</uri>
-          </mesh>
+          <cylinder>
+            <radius>0.0323</radius>
+            <length>0.0186</length>
+          </cylinder>
         </geometry>
       </collision>
     </link>
@@ -139,11 +141,13 @@
         </material>
       </visual>
       <collision name="wheel_rb_collision">
-        <pose>0 0 0 0 0 0</pose>
+        <!-- A cylinder keeps physics fast; the wheel mesh has ~64k triangles -->
+        <pose>0 0 0 1.5708 0 0</pose>
         <geometry>
-          <mesh>
-            <uri>model://mentorpia1_simulator/meshes/acker/wheel_rb_Link.STL</uri>
-          </mesh>
+          <cylinder>
+            <radius>0.0323</radius>
+            <length>0.0186</length>
+          </cylinder>
         </geometry>
       </collision>
     </link>
@@ -160,18 +164,10 @@
       <!-- URDF "steering_wheel_joint" has xyz="0.07 0 -0.03" from base_link -->
       <pose relative_to="base_link">0.07 0 -0.03 0 0 0</pose>
     </link>
-    <joint name="steering_wheel_joint" type="revolute">
+    <!-- Fixed: only the left/right steering joints are actuated -->
+    <joint name="steering_wheel_joint" type="fixed">
       <parent>base_link</parent>
       <child>front_axle</child>
-      <axis>
-        <xyz>0 0 1</xyz>
-        <limit>
-          <lower>-0.4</lower>
-          <upper>0.4</upper>
-          <effort>10</effort>
-          <velocity>1</velocity>
-        </limit>
-      </axis>
     </joint>
 
     <!-- Left Steering Link -->
@@ -241,11 +237,13 @@
         </material>
       </visual>
       <collision name="wheel_lf_collision">
-        <pose>0 0 0 0 0 0</pose>
+        <!-- A cylinder keeps physics fast; the wheel mesh has ~64k triangles -->
+        <pose>0 0 0 1.5708 0 0</pose>
         <geometry>
-          <mesh>
-            <uri>model://mentorpia1_simulator/meshes/acker/wheel_lf_Link.STL</uri>
-          </mesh>
+          <cylinder>
+            <radius>0.0323</radius>
+            <length>0.0186</length>
+          </cylinder>
         </geometry>
       </collision>
     </link>
@@ -286,11 +284,13 @@
         </material>
       </visual>
       <collision name="wheel_rf_collision">
-        <pose>0 0 0 0 0 0</pose>
+        <!-- A cylinder keeps physics fast; the wheel mesh has ~64k triangles -->
+        <pose>0 0 0 1.5708 0 0</pose>
         <geometry>
-          <mesh>
-            <uri>model://mentorpia1_simulator/meshes/acker/wheel_rf_Link.STL</uri>
-          </mesh>
+          <cylinder>
+            <radius>0.0323</radius>
+            <length>0.0186</length>
+          </cylinder>
         </geometry>
       </collision>
     </link>
@@ -462,37 +462,19 @@
       <child>imu_link</child>
     </joint>
 
-    <!-- Ackermann Steering Plugin -->
-    <!-- <plugin filename="gz-sim-ackermann-steering-system" name="gz::sim::systems::AckermannSteering">
-      <steering_joint>steering_wheel_joint</steering_joint>
-      <wheel_joints>
-        <front_left_wheel>wheel_lf_Joint</front_left_wheel>
-        <front_right_wheel>wheel_rf_Joint</front_right_wheel>
-        <back_left_wheel>wheel_lb_Joint</back_left_wheel>
-        <back_right_wheel>wheel_rb_Joint</back_right_wheel>
-      </wheel_joints>
-      <wheel_separation>0.14</wheel_separation>
-      <wheel_radius>0.05</wheel_radius>
-      <odom_publish_frequency>10</odom_publish_frequency>
-      <topic>cmd_vel</topic>
-      <frame_id>odom</frame_id>
-      <child_frame_id>base_link</child_frame_id>
-      <max_velocity>1.0</max_velocity>
-      <max_acceleration>3.2</max_acceleration>
-    </plugin> -->
-
-    <!-- Diff Drive Plugin (approximate ackermann as diff) -->
-    <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
-      <!-- Joints to treat as left wheels (both front and rear left) -->
+    <!-- Ackermann steering: rear wheels drive, each front wheel gets its own angle -->
+    <plugin filename="gz-sim-ackermann-steering-system" name="gz::sim::systems::AckermannSteering">
       <left_joint>wheel_lb_Joint</left_joint>
-      <left_joint>wheel_lf_Joint</left_joint>
-      <!-- Joints to treat as right wheels (both front and rear right) -->
       <right_joint>wheel_rb_Joint</right_joint>
-      <right_joint>wheel_rf_Joint</right_joint>
+      <left_steering_joint>left_steering_joint</left_steering_joint>
+      <right_steering_joint>right_steering_joint</right_steering_joint>
 
-      <!-- Robot dimensions -->
-      <wheel_separation>0.28</wheel_separation>
-      <wheel_radius>0.05</wheel_radius>
+      <!-- Must match the joint poses and wheel collisions above -->
+      <wheel_base>0.14</wheel_base>
+      <wheel_separation>0.14</wheel_separation>
+      <kingpin_width>0.14</kingpin_width>
+      <steering_limit>0.4</steering_limit>
+      <wheel_radius>0.0323</wheel_radius>
 
       <!-- Listen for a standard Twist on this GZ Transport topic -->
       <topic>cmd_vel</topic>
