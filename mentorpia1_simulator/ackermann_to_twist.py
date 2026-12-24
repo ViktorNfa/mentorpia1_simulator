@@ -7,6 +7,7 @@ from rclpy.node import Node
 from ackermann_msgs.msg import AckermannDrive
 from geometry_msgs.msg import Twist
 
+
 class AckermannToTwistNode(Node):
     def __init__(self):
         super().__init__("ackermann_to_twist")
@@ -26,7 +27,7 @@ class AckermannToTwistNode(Node):
         # Publish standard Twist on "/cmd_vel"
         self.pub_twist = self.create_publisher(Twist, '/cmd_vel', 10)
 
-        self.get_logger().info("AckermannToTwistNode: Subscribed to /cmd_ackermann, publishing /cmd_vel (Twist)")
+        self.get_logger().info('Bridging /cmd_ackermann to /cmd_vel')
 
     def ackermann_cb(self, ack_msg):
         speed = ack_msg.speed  # [m/s]

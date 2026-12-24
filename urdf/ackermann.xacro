@@ -3,7 +3,7 @@
 
   <!-- Materials -->
   <material name="black">
-    <color rgba="0 0 0 1"/>
+    <color rgba="0.12 0.12 0.14 1"/>
   </material>
 
   <!-- Base Link -->
@@ -18,7 +18,9 @@
       <geometry>
         <mesh filename="package://mentorpia1_simulator/meshes/acker/base_link.STL"/>
       </geometry>
-      <material name="black"/>
+      <material name="base_link_paint">
+        <color rgba="0.18 0.46 0.75 1"/>
+      </material>
     </visual>
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
@@ -190,7 +192,9 @@
       <geometry>
         <mesh filename="package://mentorpia1_simulator/meshes/acker/lidar_Link.STL"/>
       </geometry>
-      <material name="black"/>
+      <material name="lidar_paint">
+        <color rgba="0.95 0.52 0.12 1"/>
+      </material>
     </visual>
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
@@ -218,7 +222,9 @@
       <geometry>
         <mesh filename="package://mentorpia1_simulator/meshes/acker/cam_Link.STL"/>
       </geometry>
-      <material name="black"/>
+      <material name="camera_paint">
+        <color rgba="0.80 0.83 0.86 1"/>
+      </material>
     </visual>
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
@@ -233,6 +239,24 @@
     <child link="depth_cam"/>
     <axis xyz="0 0 0"/>
   </joint>
+
+  <link name="camera_link_optical"/>
+
+  <joint name="joint_camera_link_optical" type="fixed">
+    <parent link="depth_cam"/>
+    <child link="camera_link_optical"/>
+    <origin xyz="0 0 0" rpy="-1.57079633 0 -1.57079633"/>
+  </joint>
+
+  <!-- Camera optical frame -->
+  <link name="camera_link_optical"/>
+
+  <joint name="joint_camera_link_optical" type="fixed">
+    <parent link="depth_cam"/>
+    <child link="camera_link_optical"/>
+    <origin xyz="0 0 0" rpy="-1.57079633 0 -1.57079633"/>
+  </joint>
+
 
   <!-- Include IMU -->
   <xacro:include filename="$(find mentorpia1_simulator)/urdf/imu.urdf.xacro"/>

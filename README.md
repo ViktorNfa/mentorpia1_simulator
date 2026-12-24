@@ -5,7 +5,12 @@ A simple ROS 2 package for simulating an Ackermann-steered robot in Gazebo and v
 *Note*: Steering uses Gazebo's AckermannSteering plugin. A small node converts `AckermannDrive` messages to the `Twist` it expects.
 
 ## Requirements
-Tested on Ubuntu 22.04 with ROS 2 Humble and Gazebo Fortress.
+The simulator has been tested with the following configurations:
+
+| Ubuntu | ROS 2 | Gazebo |
+|--------|-------|--------|
+| 22.04 | Humble | Fortress |
+| 24.04 | Jazzy | Harmonic |
 
 ## Installation
 1. **Clone this repo** into your ROS 2 workspace (e.g., `~/ros2_ws/src`).
@@ -43,6 +48,30 @@ Tested on Ubuntu 22.04 with ROS 2 Humble and Gazebo Fortress.
     ```
     This opens RViz, displaying the robot model and its joints.
 
+## ROS 2 interfaces
+
+| Topic | Message type |
+|-------|--------------|
+| /cmd_ackermann | ackermann_msgs/msg/AckermannDrive |
+| /cmd_vel | geometry_msgs/msg/Twist |
+| /odom | nav_msgs/msg/Odometry |
+| /joint_states | sensor_msgs/msg/JointState |
+| /lidar | sensor_msgs/msg/LaserScan |
+| /imu | sensor_msgs/msg/Imu |
+| /camera/image | sensor_msgs/msg/Image |
+| /camera/depth_image | sensor_msgs/msg/Image |
+| /camera/camera_info | sensor_msgs/msg/CameraInfo |
+
+The maximum virtual steering angle is 0.335 rad.
+Auxiliary link inertial properties are approximate.
+
+## RViz visualization
+Use display.launch.py for standalone joint visualization.
+
+When Gazebo is running, launch rviz.launch.py instead
+and set the fixed frame to odom. This uses the simulated
+joint states without starting a second joint state publisher.
+
 ## Troubleshooting
 The robot keeps following the last command it received. To stop it, publish a command with `speed: 0.0`.
 
@@ -50,4 +79,4 @@ The robot keeps following the last command it received. To stop it, publish a co
 Feel free to fork, develop, and submit a Pull Request for any improvements.
 
 ## License
-Licensed under the MIT License.
+This project is licensed under the [Apache License 2.0](LICENSE).

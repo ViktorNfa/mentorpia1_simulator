@@ -7,6 +7,7 @@ from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch_ros.actions import Node
 from launch.substitutions import LaunchConfiguration, TextSubstitution
 
+
 def generate_launch_description():
     pkg_mentorpia1 = get_package_share_directory('mentorpia1_simulator')
     pkg_ros_gz_sim = get_package_share_directory('ros_gz_sim')

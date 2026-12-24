@@ -51,8 +51,8 @@
           </mesh>
         </geometry>
         <material>
-          <ambient>0 0 0 1</ambient>
-          <diffuse>0 0 0 1</diffuse>
+          <ambient>0.18 0.46 0.75 1</ambient>
+          <diffuse>0.18 0.46 0.75 1</diffuse>
           <specular>0 0 0 1</specular>
         </material>
       </visual>
@@ -111,8 +111,8 @@
           </mesh>
         </geometry>
         <material>
-          <ambient>0 0 0 1</ambient>
-          <diffuse>0 0 0 1</diffuse>
+          <ambient>0.12 0.12 0.14 1</ambient>
+          <diffuse>0.12 0.12 0.14 1</diffuse>
           <specular>0 0 0 1</specular>
         </material>
       </visual>
@@ -159,8 +159,8 @@
           </mesh>
         </geometry>
         <material>
-          <ambient>0 0 0 1</ambient>
-          <diffuse>0 0 0 1</diffuse>
+          <ambient>0.12 0.12 0.14 1</ambient>
+          <diffuse>0.12 0.12 0.14 1</diffuse>
           <specular>0 0 0 1</specular>
         </material>
       </visual>
@@ -291,8 +291,8 @@
           </mesh>
         </geometry>
         <material>
-          <ambient>0 0 0 1</ambient>
-          <diffuse>0 0 0 1</diffuse>
+          <ambient>0.12 0.12 0.14 1</ambient>
+          <diffuse>0.12 0.12 0.14 1</diffuse>
           <specular>0 0 0 1</specular>
         </material>
       </visual>
@@ -338,8 +338,8 @@
           </mesh>
         </geometry>
         <material>
-          <ambient>0 0 0 1</ambient>
-          <diffuse>0 0 0 1</diffuse>
+          <ambient>0.12 0.12 0.14 1</ambient>
+          <diffuse>0.12 0.12 0.14 1</diffuse>
           <specular>0 0 0 1</specular>
         </material>
       </visual>
@@ -385,8 +385,8 @@
           </mesh>
         </geometry>
         <material>
-          <ambient>0 0 0 1</ambient>
-          <diffuse>0 0 0 1</diffuse>
+          <ambient>0.95 0.52 0.12 1</ambient>
+          <diffuse>0.95 0.52 0.12 1</diffuse>
           <specular>0 0 0 1</specular>
         </material>
       </visual>
@@ -450,8 +450,8 @@
           </mesh>
         </geometry>
         <material>
-          <ambient>0 0 0 1</ambient>
-          <diffuse>0 0 0 1</diffuse>
+          <ambient>0.80 0.83 0.86 1</ambient>
+          <diffuse>0.80 0.83 0.86 1</diffuse>
           <specular>0 0 0 1</specular>
         </material>
       </visual>

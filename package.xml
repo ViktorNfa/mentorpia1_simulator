@@ -5,7 +5,7 @@
   <version>0.0.0</version>
   <description>Gazebo simulation and RViz visualization of the Ackermann-steered MentorPi A1 robot</description>
   <maintainer email="viktornfa@gmail.com">Victor Nan Fernandez-Ayala</maintainer>
-  <license>TODO: License declaration</license>
+  <license>Apache-2.0</license>
 
   <depend>rclpy</depend>
   <exec_depend>ackermann_msgs</exec_depend>
