@@ -30,7 +30,7 @@ def generate_launch_description():
         executable='robot_state_publisher',
         name='robot_state_publisher',
         output='both',
-        parameters=[robot_description],
+        parameters=[robot_description, {'use_sim_time': use_sim_time}],
     )
 
     # World
@@ -65,19 +65,39 @@ def generate_launch_description():
         output='screen'
     )
 
-    # Bridge /clock and /cmd_vel => geometry_msgs/Twist <-> gz.msgs.Twist
-    clock_and_cmd_vel_bridge = Node(
-        package='ros_gz_bridge',
-        executable='parameter_bridge',
-        parameters=[{'use_sim_time': use_sim_time}],
-        arguments=[
-            # One-way (GZ -> ROS): a two-way bridge also advertises /clock in Gazebo,
-            # and the server then stops publishing its own /clock
+    def bridge(name, topics, frame=None):
+        params = {'use_sim_time': use_sim_time}
+        if frame:
+            params['override_frame_id'] = frame
+        return Node(
+            package='ros_gz_bridge',
+            executable='parameter_bridge',
+            name=name,
+            parameters=[params],
+            arguments=topics,
+            output='screen',
+        )
+
+    bridges = [
+        bridge('vehicle_bridge', [
             '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock',
-            '/cmd_vel@geometry_msgs/msg/Twist@gz.msgs.Twist',
-        ],
-        output='screen'
-    )
+            '/cmd_vel@geometry_msgs/msg/Twist]gz.msgs.Twist',
+            '/joint_states@sensor_msgs/msg/JointState[gz.msgs.Model',
+            '/odom@nav_msgs/msg/Odometry[gz.msgs.Odometry',
+            '/tf@tf2_msgs/msg/TFMessage[gz.msgs.Pose_V',
+        ]),
+        bridge('lidar_bridge', [
+            '/lidar@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan',
+        ], 'lidar_frame'),
+        bridge('imu_bridge', [
+            '/imu@sensor_msgs/msg/Imu[gz.msgs.IMU',
+        ], 'imu_link'),
+        bridge('camera_bridge', [
+            '/camera/image@sensor_msgs/msg/Image[gz.msgs.Image',
+            '/camera/depth_image@sensor_msgs/msg/Image[gz.msgs.Image',
+            '/camera/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo',
+        ], 'camera_link_optical'),
+    ]
 
     # Node that converts AckermannDrive -> Twist, so you can publish Ackermann on /cmd_ackermann
     ackermann_to_twist = Node(
@@ -87,7 +107,7 @@ def generate_launch_description():
         name='ackermann_to_twist',
         output='screen',
         # Must match <wheel_base> in urdf/mentorpia1.sdf
-        parameters=[{'wheelbase': 0.14}],
+        parameters=[{'wheelbase': 0.14, 'use_sim_time': use_sim_time}],
     )
 
     return LaunchDescription([
@@ -95,7 +115,7 @@ def generate_launch_description():
         declare_world_cmd,
         gazebo,
         spawn,
-        clock_and_cmd_vel_bridge,
+        *bridges,
         robot_state_publisher,
         ackermann_to_twist,
     ])

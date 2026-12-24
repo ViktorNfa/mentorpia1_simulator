@@ -480,8 +480,6 @@
         <update_rate>20</update_rate>
         <visualize>true</visualize>
         <topic>camera</topic>
-        <!-- SDF doesn't formally define <gz_frame_id>, but GzSim will just ignore or warn -->
-        <gz_frame_id>camera_link</gz_frame_id>
       </sensor>
     </link>
     <joint name="cam_Joint" type="fixed">
@@ -489,22 +487,9 @@
       <child>camera_link</child>
     </joint>
 
-    <!-- Optical sub-link for the camera, fixed at the same pose -->
-    <link name="camera_link_optical">
-      <pose>0 0 0 0 0 0</pose>
-      <inertial>
-        <mass>0.01</mass>
-        <inertia>
-          <ixx>0.001</ixx>
-          <iyy>0.001</iyy>
-          <izz>0.001</izz>
-        </inertia>
-      </inertial>
-    </link>
-    <joint name="joint_camera_link_optical" type="fixed">
-      <parent>camera_link</parent>
-      <child>camera_link_optical</child>
-    </joint>
+    <frame name="camera_link_optical" attached_to="camera_link">
+      <pose>0 0 0 -1.57079633 0 -1.57079633</pose>
+    </frame>
 
     <!-- IMU Link -->
     <link name="imu_link">
@@ -550,10 +535,17 @@
 
       <!-- Listen for a standard Twist on this GZ Transport topic -->
       <topic>cmd_vel</topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_footprint</child_frame_id>
+      <odom_topic>/odom</odom_topic>
+      <tf_topic>/tf</tf_topic>
     </plugin>
 
 
     <!-- Joint State Publisher Plugin -->
-    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher"/>
+    <plugin filename="gz-sim-joint-state-publisher-system"
+            name="gz::sim::systems::JointStatePublisher">
+      <topic>/joint_states</topic>
+    </plugin>
   </model>
 </sdf>
