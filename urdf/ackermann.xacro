@@ -240,14 +240,6 @@
     <axis xyz="0 0 0"/>
   </joint>
 
-  <link name="camera_link_optical"/>
-
-  <joint name="joint_camera_link_optical" type="fixed">
-    <parent link="depth_cam"/>
-    <child link="camera_link_optical"/>
-    <origin xyz="0 0 0" rpy="-1.57079633 0 -1.57079633"/>
-  </joint>
-
   <!-- Camera optical frame -->
   <link name="camera_link_optical"/>
 
